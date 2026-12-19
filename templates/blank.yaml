@@ -1,0 +1,19 @@
+# Blank starter for a new Great Road Mapper store.
+# New boards get this skeleton only. Empty lists are intentional and must stay empty.
+# Edit this file if you want different neutrals; do not put client or studio names here.
+version: 1
+product: great-road-mapper
+sku: bb.grm
+chip: bb.grm
+templates: {}
+product_types: []
+product_lines: []
+roles: []
+people: []
+bins: []
+titles: []
+product_types_phases_v2: true
+product_types_duration_v1: true
+product_types_workstreams_v1: true
+product_types_ws_portion_v1: true
+product_types_template_v1: true

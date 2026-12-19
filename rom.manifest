@@ -1,0 +1,18 @@
+{
+  "title": "Great Road Mapper",
+  "sku": "bb.grm",
+  "id": "bb.grm",
+  "profile": "desk",
+  "width": 1180,
+  "height": 760,
+  "debug": false,
+  "port": 43184,
+  "spawn": [
+    "python",
+    "prod\\grm_sys\\server.py"
+  ],
+  "description": "A production board. Titles, phases, gates, and people. The board starts empty.",
+  "producer_id": "bb",
+  "producer": "Big Box",
+  "producer_chip": "bb"
+}
