@@ -2,7 +2,7 @@
 
 # Great Road Mapper
 
-Playable. A production roadmap board for planning titles through phases, gates, Gantt timelines, quarters, and team roles. Exported as-is in its current working condition.
+Runs. A production roadmap board for planning titles through phases, gates, Gantt timelines, quarters, and team roles. Exported as-is in its current working condition.
 
 A Pocket ROM by Big Box (SKU `bb.grm`), shared as part of [me & grok](https://github.com/meandgrok), the ALICE_BOX Pocket ROMs collection.
 
@@ -58,7 +58,7 @@ The tests use a scratch store and check that a new board starts blank and that t
 
 ## Current condition
 
-Playable. Exported as-is in its current condition.
+Runs. Exported as-is in its current condition.
 
 This export leaves out local runtime data (saved boards, logs, caches, and backups), so a fresh copy starts clean.
 
