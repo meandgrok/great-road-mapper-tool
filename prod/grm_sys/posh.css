@@ -268,3 +268,14 @@ html[data-rw-framed="true"] .grm-toast { display: none !important; }
 .rw-ctx-item .rw-ctx-key { margin-left: auto; padding-left: 18px; color: var(--rw-mute); font-size: 11px; }
 .rw-ctx-item.is-danger, .rw-ctx-item.is-danger .rw-ic { color: var(--rw-danger); }
 .rw-ctx-menu hr { border: 0; border-top: 1px solid var(--rw-menu-sep); margin: 4px 2px; }
+
+/* Board tabs wrap onto a second row on narrow windows instead of running off the right edge */
+.grm-tabs { flex-wrap: wrap; row-gap: 2px; max-width: 100%; }
+.grm-tab { white-space: nowrap; }
+@media (max-width: 560px) {
+  .grm-tabs { padding: 0 12px; }
+  .grm-tab { padding-left: 9px; padding-right: 9px; }
+}
+
+/* + New bin lives on the home view only; inside a board + Title is the one primary action */
+#btnNewBin[hidden], body.grm:not(.is-home) #btnNewBin { display: none !important; }

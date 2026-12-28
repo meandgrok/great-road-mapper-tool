@@ -651,6 +651,19 @@ def body_type_id(body: dict[str, Any]) -> str:
     return (body.get("product_type_id") or body.get("complexity") or "medium").strip()
 
 
+def starter_medium_product_type() -> dict[str, Any]:
+    """MEDIUM as a self-contained template, used when a title is created on a board with no product types."""
+    from spine import default_product_types
+
+    medium = next(p for p in default_product_types() if p.get("id") == "medium")
+    pt = dict(medium)
+    pt["model"] = "template"
+    pt.pop("template_id", None)
+    pt["description"] = "Standard week lengths"
+    pt.setdefault("gates", [])
+    return pt
+
+
 def mint_title(
     body: dict[str, Any],
     templates: dict[str, Any] | None = None,
@@ -1192,10 +1205,11 @@ class Handler(SimpleHTTPRequestHandler):
             if not any(b.get("id") == bid for b in data.get("bins") or []):
                 return self._json(400, {"ok": False, "error": "open a board first"})
             if not product_types:
-                return self._json(
-                    400,
-                    {"ok": False, "error": "add a product type in Config first"},
-                )
+                # Fresh board with no product types yet: the New title form offers
+                # MEDIUM out of the box, so register MEDIUM as a plain template
+                # (standard spine) and let the first title through.
+                product_types = [starter_medium_product_type()]
+                data["product_types"] = product_types
             t = mint_title(body, templates, product_types)
             t["bin_id"] = bid
             data.setdefault("titles", []).append(t)
