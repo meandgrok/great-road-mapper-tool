@@ -2,36 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <script>/* Inside any iframe (Rosewood OS window) never paint roadMAP's own header, even before the desk marks hosted mode */
+  try { if (window.self !== window.top) document.documentElement.setAttribute("data-rw-framed", "true"); } catch (e) { document.documentElement.setAttribute("data-rw-framed", "true"); }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Great Road Mapper</title>
+  <title>roadMAP</title>
   <link rel="stylesheet" href="app.css?v=4" />
+  <link rel="stylesheet" href="posh.css?v=1" />
   <script src="http://127.0.0.1:43170/skins/dsc-load.js" data-rom="bb.grm" data-pick></script>
 </head>
 <body class="grm is-home">
-  <header class="grm-chrome dex-shell" data-deck-chrome data-deck-drag data-deck-drag-root data-deck-controls="min,max,close">
-    <span class="dex-shell-spine" aria-hidden="true"></span>
-    <span class="chip dex-shell-chip" data-deck-menu title="bb.grm · Menu">GRM</span>
-    <span class="title dex-shell-mark" id="capTitle" data-shell-stamp="ROAD MAP">GREAT ROAD MAPPER</span>
-    <span class="spacer"></span>
-    <span class="dex-shell-tape" aria-hidden="true"></span>
+  <header class="grm-chrome rw-win-bar" data-rw-standalone-header data-deck-chrome data-deck-drag data-deck-drag-root data-deck-controls="min,max,close">
+    <span class="rw-cart-btn dex-shell-chip" data-deck-menu aria-label="roadMAP menu" role="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+    </span>
+    <span class="title rw-win-title dex-shell-mark" id="capTitle" data-shell-stamp="ROAD MAP">roadMAP</span>
+    <span class="spacer rw-win-drag" data-deck-drag></span>
     <div data-deck-window-controls></div>
   </header>
 
   <div class="grm-bar">
     <div class="grm-bar-left">
+      <button type="button" class="grm-btn rw-crumb" id="btnBins" data-tip="Back to production boards">‹ Production boards</button>
       <h1 class="grm-title" id="grmTitle">Production boards</h1>
       <span class="grm-muted" id="metaCount">—</span>
     </div>
     <div class="grm-bar-actions">
-      <button type="button" class="grm-btn" id="btnBins">Bins</button>
-      <button type="button" class="grm-btn grm-btn-primary" id="btnNewBin" hidden>New bin</button>
-      <select id="filterLine" class="grm-select" title="Product line">
+      <button type="button" class="grm-btn grm-btn-primary rw-btn-primary" id="btnNewBin" hidden>+ New bin</button>
+      <select id="filterLine" class="grm-select" data-tip="Product line" aria-label="Product line">
         <option value="">All lines</option>
       </select>
-      <select id="filterBucket" class="grm-select" title="Schedule lane (filled from live titles)">
+      <select id="filterBucket" class="grm-select" data-tip="Schedule lane" aria-label="Schedule lane">
         <option value="">All lanes</option>
       </select>
-      <select id="filterLifecycle" title="Lifecycle status">
+      <select id="filterLifecycle" data-tip="Lifecycle status" aria-label="Lifecycle status">
         <option value="">All lifecycles</option>
         <option value="planning">Planning</option>
         <option value="active">Active</option>
@@ -39,7 +43,10 @@
         <option value="shelved">Shelved</option>
         <option value="cancelled">Cancelled</option>
       </select>
-      <button type="button" class="grm-btn grm-btn-primary" id="btnNew" title="New game with empty DOS spine">+ Title</button>
+      <button type="button" class="rw-ghost-btn rw-keys-btn" id="btnKeys" data-tip="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts" aria-expanded="false">
+        <svg class="rw-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.6"/><path d="M12 16.6v.1"/></svg>
+      </button>
+      <button type="button" class="grm-btn grm-btn-primary rw-btn-primary" id="btnNew" data-tip="New title (N)" aria-label="New title">+ Title</button>
     </div>
   </div>
 
@@ -72,7 +79,7 @@
   <aside class="grm-drawer" id="drawer" hidden>
     <div class="grm-drawer-head">
       <strong id="drawerTitle">Title</strong>
-      <button type="button" class="grm-icon" id="btnCloseDrawer" aria-label="Close">×</button>
+      <button type="button" class="grm-icon rw-ghost-btn" id="btnCloseDrawer" aria-label="Close" data-tip="Close (Esc)"><svg class="rw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="grm-drawer-body" id="drawerBody"></div>
   </aside>
@@ -84,7 +91,7 @@
       <label>Name <input name="name" id="binName" required maxlength="48" autocomplete="off" /></label>
       <div class="grm-modal-actions">
         <button type="button" class="grm-btn" id="btnCancelBin">Cancel</button>
-        <button type="submit" class="grm-btn grm-btn-primary">Save</button>
+        <button type="submit" class="grm-btn grm-btn-primary rw-btn-primary">Save</button>
       </div>
     </form>
   </div>
@@ -108,7 +115,7 @@
       <p class="grm-hint">Ship date reverse-fills the model’s bins. Leave blank for an unscheduled corner slot (phases empty until you set ship).</p>
       <div class="grm-modal-actions">
         <button type="button" class="grm-btn" id="btnCancelNew">Cancel</button>
-        <button type="submit" class="grm-btn grm-btn-primary" id="btnCreateTitle">Create</button>
+        <button type="submit" class="grm-btn grm-btn-primary rw-btn-primary" id="btnCreateTitle">Create</button>
       </div>
     </form>
   </div>
@@ -134,7 +141,7 @@
           <input name="end" id="ev_end" type="date" />
         </label>
       </div>
-      <label class="grm-check" id="ev_cascade_wrap" title="Ship date stays put. Extra time only pulls earlier phases backward.">
+      <label class="grm-check" id="ev_cascade_wrap" data-tip="Ship date stays put. Extra time only pulls earlier phases backward.">
         <input type="checkbox" id="ev_cascade_earlier" checked />
         Shift earlier phases back (ship immovable)
       </label>
@@ -143,7 +150,7 @@
       </label>
       <div class="grm-modal-actions">
         <button type="button" class="grm-btn" id="btnCancelEvent">Cancel</button>
-        <button type="submit" class="grm-btn grm-btn-primary" id="btnSaveEvent">Save</button>
+        <button type="submit" class="grm-btn grm-btn-primary rw-btn-primary" id="btnSaveEvent">Save</button>
       </div>
     </form>
   </div>
@@ -167,12 +174,42 @@
       </label>
       <div class="grm-modal-actions">
         <button type="button" class="grm-btn" id="btnCancelAssign">Cancel</button>
-        <button type="submit" class="grm-btn grm-btn-primary">Assign</button>
+        <button type="submit" class="grm-btn grm-btn-primary rw-btn-primary">Assign</button>
       </div>
     </form>
   </div>
 
   <div class="grm-toast" id="toast" hidden></div>
+    <div class="rw-tooltip" id="rwTip" role="tooltip" hidden></div>
+
+  <div class="grm-modal rw-ask" id="rwAsk" hidden>
+    <form class="grm-modal-card" id="rwAskForm">
+      <h2 id="rwAskTitle">Are you sure?</h2>
+      <p class="grm-hint" id="rwAskMsg"></p>
+      <div id="rwAskFields"></div>
+      <div class="grm-modal-actions">
+        <button type="button" class="grm-btn" id="rwAskCancel">Cancel</button>
+        <button type="button" class="grm-btn" id="rwAskAlt" hidden></button>
+        <button type="submit" class="grm-btn grm-btn-primary rw-btn-primary" id="rwAskOk">OK</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="grm-modal" id="rwKeys" hidden>
+    <div class="grm-modal-card">
+      <h2>Keyboard shortcuts</h2>
+      <dl class="rw-keys">
+        <dt>N</dt><dd>New title (inside a board) or new bin (on the boards list)</dd>
+        <dt>B</dt><dd>Back to production boards</dd>
+        <dt>1 – 7</dt><dd>Board, List, Gantt, By quarter, Phases &amp; gates, People, Configurations</dd>
+        <dt>?</dt><dd>Keyboard shortcuts</dd>
+        <dt>Esc</dt><dd>Close a dialog, menu, or the title drawer</dd>
+      </dl>
+      <div class="grm-modal-actions"><button type="button" class="grm-btn" id="rwKeysClose">Close</button></div>
+    </div>
+  </div>
+
   <script src="app.js?v=6"></script>
+  <script src="posh.js?v=1"></script>
 </body>
 </html>

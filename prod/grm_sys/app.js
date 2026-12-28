@@ -243,8 +243,8 @@
           `<span class="name">${esc(b.name)}</span>` +
           `<span class="path">${esc(path)}</span>` +
           `</button>` +
-          `<button type="button" class="grm-btn" data-rename="${esc(b.id)}">Rename</button>` +
-          `<button type="button" class="grm-btn" data-remove="${esc(b.id)}">Remove</button>` +
+          `<button type="button" class="grm-btn rw-ghost-btn" data-rename="${esc(b.id)}" data-tip="Rename bin" aria-label="Rename ${esc(b.name)}"><svg class="rw-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/rosewood-action-icons-sprite.svg#rw-ic-rename"/></svg></button>` +
+          `<button type="button" class="grm-btn rw-ghost-btn rw-ghost-danger" data-remove="${esc(b.id)}" data-tip="Remove bin" aria-label="Remove ${esc(b.name)}"><svg class="rw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l.9 12.2h9.2L17.5 7"/><path d="M10.2 10.5v5.5M13.8 10.5v5.5"/></svg></button>` +
           `</div>`
         );
       })
@@ -276,8 +276,8 @@
     const bin = (state.bins || []).find((b) => b.id === binId);
     const cap = $("capTitle");
     if (home) {
-      if (cap) cap.textContent = "GREAT ROAD MAPPER";
-      document.title = "Great Road Mapper";
+      if (cap) cap.textContent = "roadMAP";
+      document.title = "roadMAP";
       if ($("grmTitle")) $("grmTitle").textContent = "Production boards";
       const n = (state.bins || []).length;
       if ($("metaCount")) {
@@ -288,8 +288,8 @@
       openId = null;
       return;
     }
-    if (cap) cap.textContent = bin ? bin.name : "GREAT ROAD MAPPER";
-    document.title = bin ? `${bin.name} · Great Road Mapper` : "Great Road Mapper";
+    if (cap) cap.textContent = bin ? `roadMAP · ${bin.name}` : "roadMAP";
+    document.title = bin ? `roadMAP · ${bin.name}` : "roadMAP";
     if ($("grmTitle")) $("grmTitle").textContent = bin ? bin.name : "Production board";
   }
 
@@ -324,7 +324,7 @@
   async function removeBin(id) {
     const bin = (state.bins || []).find((b) => b.id === id);
     const name = bin ? bin.name : "this board";
-    if (!confirm(`Remove "${name}"? Its titles go with it.`)) return;
+    if (!(await window.rwConfirm({ title: `Remove “${name}”?`, message: "Its titles go with it.", ok: "Remove", danger: true }))) return;
     const r = await fetch(`/api/bins/${encodeURIComponent(id)}`, { method: "DELETE" });
     const j = await r.json();
     if (!j.ok) return toast(j.error || "remove failed");
@@ -2339,7 +2339,7 @@
             `\n\nAlso deletes ${kids.length} variation(s): ` +
             kids.map((k) => k.label || k.id).join(", ");
         }
-        if (!confirm(msg)) return;
+        if (!(await window.rwConfirm({ title: msg.split("\n")[0], message: msg.split("\n").slice(1).join(" ").trim(), ok: "Delete", danger: true }))) return;
         const r = await fetch("/api/product-types/delete", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -3061,9 +3061,12 @@
               ($("f_kind") && $("f_kind").value) || t.kind || "title",
           }),
         });
-        const unlock = confirm(
-          "Overwrite ALL spine dates from ship date?\nOK = unlock and refill everything\nCancel = only fill unlocked / empty slots"
-        );
+        const unlock = await window.rwConfirm({
+          title: "Overwrite all spine dates from the ship date?",
+          message: "Overwrite all unlocks and refills every phase. Only unlocked keeps locked phases as they are and fills the unlocked or empty ones.",
+          ok: "Overwrite all",
+          cancel: "Only unlocked",
+        });
         const r = await fetch(`/api/titles/${t.id}/recompute`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -3086,11 +3089,11 @@
     const br = $("btnMakeRebrand");
     if (br) {
       br.onclick = async () => {
-        const code = prompt("Rebrand code", `VAR-RE-${t.code || "GAME"}`);
+        const code = await window.rwPrompt({ title: "Rebrand code", value: `VAR-RE-${t.code || "GAME"}` });
         if (code == null) return;
-        const name = prompt("Rebrand display name", `${t.name} (Variant)`);
+        const name = await window.rwPrompt({ title: "Rebrand display name", value: `${t.name} (Variant)` });
         if (name == null) return;
-        const rel = prompt("Variant release date YYYY-MM-DD (optional)", "");
+        const rel = await window.rwPrompt({ title: "Variant release date", message: "YYYY-MM-DD (optional)", value: "" });
         if (rel == null) return;
         const r = await fetch("/api/titles/rebrand", {
           method: "POST",
@@ -3556,9 +3559,9 @@
       btn.onclick = async () => {
         const p = personById(btn.getAttribute("data-id"));
         if (!p) return;
-        const name = prompt("Name", p.name || "");
+        const name = await window.rwPrompt({ title: "Name", value: p.name || "" });
         if (name == null || !String(name).trim()) return;
-        const role = prompt("House role", p.role || "");
+        const role = await window.rwPrompt({ title: "House role", value: p.role || "" });
         if (role == null) return;
         const r = await fetch("/api/people/update", {
           method: "POST",
@@ -3594,7 +3597,7 @@
       btn.onclick = async () => {
         const p = personById(btn.getAttribute("data-id"));
         if (!p) return;
-        if (!confirm(`Remove ${p.name} from the roster? Assignments will be cleared.`))
+        if (!(await window.rwConfirm({ title: `Remove ${p.name} from the roster?`, message: "Assignments will be cleared.", ok: "Remove", danger: true })))
           return;
         const r = await fetch("/api/people/delete", {
           method: "POST",
@@ -3796,10 +3799,11 @@
     $("viewVocab").querySelectorAll(".btn-rename").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const from = btn.getAttribute("data-name") || "";
-        const to = prompt(
-          `Rename “${from}” on this board:`,
-          from
-        );
+        const to = await window.rwPrompt({
+          title: `Rename “${from}” on this board`,
+          value: from,
+          ok: "Rename",
+        });
         if (to == null || !String(to).trim() || String(to).trim() == from) return;
         const r = await fetch("/api/vocab/rename", {
           method: "POST",
@@ -3923,7 +3927,7 @@
 
   async function deleteOpen() {
     if (!openId) return;
-    if (!confirm("Delete this title?")) return;
+    if (!(await window.rwConfirm({ title: "Delete this title?", message: "Its phases, gates, and assignments go with it.", ok: "Delete", danger: true }))) return;
     await fetch(`/api/titles/${openId}`, { method: "DELETE" });
     openId = null;
     $("drawer").hidden = true;
