@@ -1,4 +1,8 @@
-![GREAT ROAD MAPPER](header.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner/roadmap-banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/banner/roadmap-banner-light.png">
+  <img alt="roadMAP: A calm production board for titles, phases and the people on them." src="docs/banner/roadmap-banner-light.png" width="100%">
+</picture>
 
 # Great Road Mapper
 
