@@ -10,6 +10,12 @@ Runs. A production roadmap board for planning titles through phases, gates, Gant
 
 A Pocket ROM by Big Box (SKU `bb.grm`), shared as part of [me & grok](https://github.com/meandgrok), the ALICE_BOX Pocket ROMs collection.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roadmap-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/roadmap-light.png">
+  <img alt="roadMAP showing a Gantt timeline for four titles on The Little Lighthouse production board." src="docs/screenshots/roadmap-light.png" width="100%">
+</picture>
+
 ## What it is
 
 Great Road Mapper is a local production board that runs in your browser. Each title carries a spine of phases and gates, and the schedule is worked backward from the ship date: set a release date and the phases before it are filled in from week offsets. Individual phases can be locked so holiday or rollout tweaks survive a recompute.
